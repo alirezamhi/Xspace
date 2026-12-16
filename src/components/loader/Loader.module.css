@@ -1,0 +1,76 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.logo {
+  animation: logoRotate 3s ease-in-out infinite;
+}
+
+@keyframes logoRotate {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.05); }
+}
+
+.blade1 { animation: pulse1 1.5s ease-in-out infinite; }
+.blade2 { animation: pulse2 1.5s ease-in-out infinite 0.2s; }
+.blade3 { animation: pulse3 1.5s ease-in-out infinite 0.4s; }
+.blade4 { animation: pulse4 1.5s ease-in-out infinite 0.6s; }
+
+@keyframes pulse1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+@keyframes pulse2 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+@keyframes pulse3 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+@keyframes pulse4 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+.progressContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 240px;
+}
+
+.progressBar {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #BCE6FB 0%, #063852 100%);
+  border-radius: 2px;
+  transition: width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progressText {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    animation: none;
+  }
+
+  .blade1, .blade2, .blade3, .blade4 {
+    animation: none;
+  }
+}

@@ -1,0 +1,33 @@
+.container {
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+
+/* Progress indicator */
+.progress {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.progressBar {
+  width: 100%;
+  background: linear-gradient(180deg, #BCE6FB 0%, #063852 100%);
+  border-radius: 2px;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+  .progress {
+    right: 1rem;
+    height: 100px;
+  }
+}

@@ -1,0 +1,171 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0a1a2e 0%, #063852 100%);
+  overflow: hidden;
+}
+
+.xWrapper {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100vmax;
+  height: 100vmax;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.xGroup {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.xlogo {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 80px rgba(188, 230, 251, 0.2));
+}
+
+.contentArea {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 3rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(0.9) translateY(20px);
+}
+
+.card.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: scale(1) translateY(0);
+}
+
+.cardIcon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 4px 12px rgba(6, 56, 82, 0.2));
+}
+
+.cardTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #063852;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.cardSubtitle {
+  font-size: 1.25rem;
+  color: #BCE6FB;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.cardDescription {
+  font-size: 1rem;
+  color: #4a5568;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.cardButton {
+  background: #063852;
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(6, 56, 82, 0.2);
+}
+
+.cardButton:hover {
+  background: #042a3d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(6, 56, 82, 0.3);
+}
+
+.nav {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 20;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.dot.activeDot {
+  background: #BCE6FB;
+  transform: scale(1.3);
+  box-shadow: 0 0 20px rgba(188, 230, 251, 0.5);
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 2rem;
+  }
+
+  .cardIcon {
+    font-size: 3rem;
+  }
+
+  .cardTitle {
+    font-size: 2rem;
+  }
+
+  .cardSubtitle {
+    font-size: 1.125rem;
+  }
+
+  .cardDescription {
+    font-size: 0.9375rem;
+  }
+
+  .cardButton {
+    padding: 0.875rem 2rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none !important;
+  }
+}
