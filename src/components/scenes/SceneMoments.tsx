@@ -42,7 +42,7 @@ export default function SceneMoments() {
       <div className={styles.overlay} />
 
       <div ref={contentRef} className={styles.content}>
-        <span className={styles.eyebrow}>03 — Moments</span>
+        <span className={styles.eyebrow}>04 — Moments</span>
         <h2 className={styles.heading}>Feel the Moment</h2>
         <p className={styles.description}>
           Every space tells a story. Every corner holds a memory.

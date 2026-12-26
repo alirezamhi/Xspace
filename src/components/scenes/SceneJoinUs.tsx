@@ -42,7 +42,7 @@ export default function SceneJoinUs() {
 
       <div ref={contentRef} className={styles.content}>
         <XLogo mono className={styles.mark} />
-        <span className={styles.eyebrow}>04 — Join us</span>
+        <span className={styles.eyebrow}>05 — Join us</span>
         <h2 className={styles.heading}>Be Part of It</h2>
         <p className={styles.description}>
           Join our community of creators, innovators, and dreamers.

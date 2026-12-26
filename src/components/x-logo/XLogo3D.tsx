@@ -38,7 +38,7 @@ export interface LogoDrive {
   active: number;
 }
 
-function bladeGeometry() {
+export function bladeGeometry() {
   const shape = new THREE.Shape();
   shape.moveTo(0, V);
   shape.lineTo(R, V + R);

@@ -1,0 +1,136 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 520vh;
+  background: #04161f;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(2, 11, 18, 0.6) 100%),
+    linear-gradient(to top, rgba(2, 11, 18, 0.65) 0%, transparent 30%);
+}
+
+.eyebrow {
+  position: absolute;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1.2rem 0.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  background: rgba(2, 11, 18, 0.55);
+  backdrop-filter: blur(8px);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ice);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.captions {
+  position: absolute;
+  left: 6vw;
+  bottom: 10vh;
+  width: min(340px, 84vw);
+  z-index: 2;
+  display: grid;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  padding: 1.75rem 1.75rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: linear-gradient(165deg, rgba(7, 59, 86, 0.62), rgba(2, 11, 18, 0.74));
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.captionOn {
+  opacity: 1;
+  transform: none;
+}
+
+.captionNo {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.36rem 0.9rem 0.36rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--ice);
+}
+
+.captionTitle {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.captionText {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .eyebrow {
+    top: 5vh;
+    font-size: 0.62rem;
+  }
+
+  .captions {
+    left: 50%;
+    bottom: 7vh;
+    transform: translateX(-50%);
+    width: min(340px, 88vw);
+  }
+
+  .caption {
+    padding: 1.35rem 1.4rem 1.25rem;
+  }
+
+  .captionTitle {
+    font-size: 1.1rem;
+  }
+
+  .captionText {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    transition: none !important;
+  }
+}

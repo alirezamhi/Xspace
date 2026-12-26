@@ -7,6 +7,7 @@ import Lenis from "lenis";
 import SceneAwakening from "@/components/scenes/SceneAwakening";
 import SceneEnterSpace from "@/components/scenes/SceneEnterSpace";
 import SceneExperiences from "@/components/scenes/SceneExperiences";
+import SceneCafe from "@/components/scenes/SceneCafe";
 import SceneMoments from "@/components/scenes/SceneMoments";
 import SceneJoinUs from "@/components/scenes/SceneJoinUs";
 import styles from "./CinematicExperience.module.css";
@@ -49,8 +50,8 @@ export default function CinematicExperience() {
         end: "bottom bottom",
         onUpdate: (self) => {
           const progress = self.progress;
-          const sceneIndex = Math.floor(progress * 5);
-          setCurrentScene(Math.min(sceneIndex, 4));
+          const sceneIndex = Math.floor(progress * 6);
+          setCurrentScene(Math.min(sceneIndex, 5));
         },
       });
     }, containerRef);
@@ -66,6 +67,7 @@ export default function CinematicExperience() {
       <SceneAwakening />
       <SceneEnterSpace />
       <SceneExperiences />
+      <SceneCafe />
       <SceneMoments />
       <SceneJoinUs />
 
@@ -73,7 +75,7 @@ export default function CinematicExperience() {
       <div className={styles.progress}>
         <div
           className={styles.progressBar}
-          style={{ height: `${((currentScene + 1) / 5) * 100}%` }}
+          style={{ height: `${((currentScene + 1) / 6) * 100}%` }}
         />
       </div>
     </div>
