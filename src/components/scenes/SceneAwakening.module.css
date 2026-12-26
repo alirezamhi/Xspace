@@ -6,28 +6,25 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at center, #0a1a2e 0%, #000 100%);
+  background: radial-gradient(ellipse 65% 60% at 50% 44%, #0a4767 0%, #051923 48%, var(--bg) 100%);
   overflow: hidden;
 }
 
-.bgGlow {
+.glow {
   position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(188, 230, 251, 0.3) 0%, transparent 70%);
+  width: min(720px, 90vw);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(188, 230, 251, 0.22) 0%, transparent 62%);
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(80px);
+  filter: blur(60px);
 }
 
 .xContainer {
   position: relative;
-  width: 400px;
-  height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 3rem;
+  width: clamp(230px, 40vh, 420px);
+  aspect-ratio: 1;
+  margin-bottom: 2.2rem;
 }
 
 .xGroup {
@@ -39,52 +36,41 @@
 .xlogo {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 60px rgba(188, 230, 251, 0.4));
-}
-
-.blade {
-  transition: all 0.3s ease;
+  display: block;
+  filter: drop-shadow(0 0 60px rgba(188, 230, 251, 0.22));
 }
 
 .title {
-  font-size: 4rem;
+  font-size: clamp(2.1rem, 5.5vw, 4rem);
   font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.2em;
-  margin-bottom: 1rem;
-  text-shadow: 0 0 40px rgba(188, 230, 251, 0.5);
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: var(--ink);
+  line-height: 1;
+  text-shadow: 0 0 42px rgba(188, 230, 251, 0.35);
+}
+
+.tagline {
+  margin-top: 1.1rem;
+  font-size: clamp(0.62rem, 1.05vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: var(--ice);
+  text-transform: uppercase;
 }
 
 .subtitle {
-  font-size: 1.25rem;
-  color: rgba(188, 230, 251, 0.8);
-  letter-spacing: 0.1em;
+  margin-top: 1.9rem;
+  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
   font-weight: 300;
-}
-
-@media (max-width: 768px) {
-  .xContainer {
-    width: 250px;
-    height: 250px;
-  }
-
-  .title {
-    font-size: 2.5rem;
-  }
-
-  .subtitle {
-    font-size: 1rem;
-  }
-
-  .bgGlow {
-    width: 400px;
-    height: 400px;
-  }
+  letter-spacing: 0.16em;
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .xGroup,
-  .bgGlow,
+  .glow,
   .title {
     transition: none !important;
   }

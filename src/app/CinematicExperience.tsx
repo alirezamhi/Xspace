@@ -63,20 +63,11 @@ export default function CinematicExperience() {
 
   return (
     <div ref={containerRef} className={styles.container}>
-      {/* Scene 1: Awakening */}
-      <SceneAwakening active={currentScene === 0} />
-
-      {/* Scene 2: Enter the Space */}
-      <SceneEnterSpace active={currentScene === 1} />
-
-      {/* Scene 3: Four Experiences */}
-      <SceneExperiences active={currentScene === 2} />
-
-      {/* Scene 4: Feel the Moment */}
-      <SceneMoments active={currentScene === 3} />
-
-      {/* Scene 5: Be Part of It */}
-      <SceneJoinUs active={currentScene === 4} />
+      <SceneAwakening />
+      <SceneEnterSpace />
+      <SceneExperiences />
+      <SceneMoments />
+      <SceneJoinUs />
 
       {/* Progress indicator */}
       <div className={styles.progress}>

@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --foreground: #063852;
-  --background: #000000;
-  --primary: #063852;
-  --accent-light: #BCE6FB;
-  --accent-dark: #042a3d;
+  /* Palette sampled from the XSpace mark */
+  --bg: #020b12;
+  --navy: #063852;
+  --navy-deep: #042a3d;
+  --ice: #bce6fb;
+  --ink: #f2faff;
+  --muted: rgba(188, 230, 251, 0.62);
+  --line: rgba(188, 230, 251, 0.14);
+  --pill: 999px;
+  --card-radius: 28px;
 }
 
 * {
@@ -14,17 +19,28 @@
   box-sizing: border-box;
 }
 
-html {
-  /* Lenis handles smooth scroll */
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--ice);
+  color: var(--navy);
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
 }
 
 /* Lenis smooth scroll */
@@ -66,14 +82,14 @@ html.lenis, html.lenis body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a1a2e;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: var(--navy);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-dark);
+  background: var(--navy-deep);
 }

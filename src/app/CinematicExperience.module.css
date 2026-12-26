@@ -1,7 +1,7 @@
 .container {
   position: relative;
   width: 100%;
-  background: #000;
+  background: var(--bg);
 }
 
 /* Progress indicator */
@@ -10,18 +10,18 @@
   right: 2rem;
   top: 50%;
   transform: translateY(-50%);
-  width: 3px;
+  width: 2px;
   height: 150px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
+  background: var(--line);
+  border-radius: var(--pill);
   z-index: 1000;
   overflow: hidden;
 }
 
 .progressBar {
   width: 100%;
-  background: linear-gradient(180deg, #BCE6FB 0%, #063852 100%);
-  border-radius: 2px;
+  background: linear-gradient(180deg, var(--ice) 0%, var(--navy) 100%);
+  border-radius: var(--pill);
   transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

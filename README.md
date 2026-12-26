@@ -17,7 +17,7 @@ XSpace is not just a website—it's a **cinematic journey**. Built around a cust
 ### 🎯 Key Features
 
 - 🌀 **5 Cinematic Scenes** — Awakening, Enter the Space, Four Experiences, Feel the Moment, Be Part of It
-- 🎨 **Custom X Logo** — 4-blade geometric design with precise color matching (#063852, #BCE6FB)
+- 🎨 **Custom 3D X Logo** — 4-blade geometric design extruded in Three.js with beveled edges, precise color matching (#063852, #BCE6FB), GSAP intro/idle motion
 - 🎬 **Scroll-Driven Animations** — GSAP ScrollTrigger with pinned scenes and smooth transitions
 - 🌊 **Smooth Scrolling** — Lenis integration for premium scroll physics
 - 📱 **Fully Responsive** — Optimized for desktop, tablet, and mobile
@@ -169,6 +169,7 @@ xspace/
 | Next.js | 16.x | React framework with App Router |
 | TypeScript | 5.x | Type safety |
 | Tailwind CSS | 4.x | Utility-first CSS |
+| Three.js | 0.188 | 3D X logo (extruded blades, PBR materials, env lighting) |
 | GSAP | 3.x | Animation engine |
 | Lenis | Latest | Smooth scroll library |
 | CSS Modules | Built-in | Scoped styling |

@@ -2,12 +2,12 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #000000;
+  background: radial-gradient(ellipse 60% 55% at 50% 44%, #073b56 0%, #04161f 48%, var(--bg) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3rem;
+  gap: 1.5rem;
   animation: fadeIn 0.3s ease-out;
 }
 
@@ -16,61 +16,73 @@
   to { opacity: 1; }
 }
 
+.mark {
+  width: clamp(190px, 26vh, 240px);
+  aspect-ratio: 1;
+}
+
 .logo {
-  animation: logoRotate 3s ease-in-out infinite;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 55px rgba(188, 230, 251, 0.28));
 }
 
-@keyframes logoRotate {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.05); }
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
 }
 
-.blade1 { animation: pulse1 1.5s ease-in-out infinite; }
-.blade2 { animation: pulse2 1.5s ease-in-out infinite 0.2s; }
-.blade3 { animation: pulse3 1.5s ease-in-out infinite 0.4s; }
-.blade4 { animation: pulse4 1.5s ease-in-out infinite 0.6s; }
+.name {
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  color: var(--ink);
+  line-height: 1;
+}
 
-@keyframes pulse1 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-@keyframes pulse2 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-@keyframes pulse3 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-@keyframes pulse4 { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+.tagline {
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
 
 .progressContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  width: 240px;
+  gap: 0.9rem;
+  width: clamp(180px, 22vw, 240px);
+  margin-top: 1.5rem;
 }
 
 .progressBar {
   width: 100%;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 2px;
+  height: 2px;
+  background: var(--line);
+  border-radius: var(--pill);
   overflow: hidden;
 }
 
 .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #BCE6FB 0%, #063852 100%);
-  border-radius: 2px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--ice) 100%);
+  border-radius: var(--pill);
   transition: width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .progressText {
-  font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo {
-    animation: none;
-  }
-
-  .blade1, .blade2, .blade3, .blade4 {
-    animation: none;
-  }
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  font-variant-numeric: tabular-nums;
 }
