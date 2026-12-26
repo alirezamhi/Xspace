@@ -80,9 +80,11 @@ interface XLogo3DProps {
   className?: string;
   /** Scroll driver. Without it the logo plays its own intro + idle motion. */
   drive?: { current: LogoDrive };
+  /** Skip the assemble intro: the mark is fully visible from the first frame. */
+  instant?: boolean;
 }
 
-export default function XLogo3D({ className, drive }: XLogo3DProps) {
+export default function XLogo3D({ className, drive, instant }: XLogo3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const driven = !!drive;
@@ -193,21 +195,25 @@ export default function XLogo3D({ className, drive }: XLogo3DProps) {
         return;
       }
 
-      gsap.timeline()
-        .to(materials, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
-        .fromTo(
-          blades.map((b) => b.slider.position),
-          { y: 4.2 },
-          { y: 0, duration: 1.1, ease: "power3.out", stagger: 0.09 },
-          0
-        )
-        .fromTo(
-          blades.map((b) => b.pivot.rotation),
-          { z: (i: number) => BLADES[i].angle + Math.PI / 2 },
-          { z: (i: number) => BLADES[i].angle, duration: 1.1, ease: "power3.out", stagger: 0.09 },
-          0
-        )
-        .fromTo(world.scale, { x: 0.72, y: 0.72, z: 0.72 }, { x: 1, y: 1, z: 1, duration: 1.1, ease: "power3.out" }, 0);
+      if (instant) {
+        materials.forEach((m) => (m.opacity = 1));
+      } else {
+        gsap.timeline()
+          .to(materials, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0)
+          .fromTo(
+            blades.map((b) => b.slider.position),
+            { y: 4.2 },
+            { y: 0, duration: 1.1, ease: "power3.out", stagger: 0.09 },
+            0
+          )
+          .fromTo(
+            blades.map((b) => b.pivot.rotation),
+            { z: (i: number) => BLADES[i].angle + Math.PI / 2 },
+            { z: (i: number) => BLADES[i].angle, duration: 1.1, ease: "power3.out", stagger: 0.09 },
+            0
+          )
+          .fromTo(world.scale, { x: 0.72, y: 0.72, z: 0.72 }, { x: 1, y: 1, z: 1, duration: 1.1, ease: "power3.out" }, 0);
+      }
 
       // slow specular sweep across the bevels
       gsap.to(key.position, { x: -6, duration: 6, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.2 });
@@ -243,7 +249,7 @@ export default function XLogo3D({ className, drive }: XLogo3DProps) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [reduced, drive, driven]);
+  }, [reduced, drive, driven, instant]);
 
   return <div ref={hostRef} className={className} aria-hidden="true" />;
 }

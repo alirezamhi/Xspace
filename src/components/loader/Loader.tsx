@@ -34,7 +34,7 @@ export default function Loader() {
   return (
     <div className={styles.loader}>
       <div className={styles.mark}>
-        <XLogo3D className={styles.logo} />
+        <XLogo3D className={styles.logo} instant />
       </div>
 
       <div className={styles.wordmark}>

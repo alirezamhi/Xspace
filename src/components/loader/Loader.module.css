@@ -17,8 +17,9 @@
 }
 
 .mark {
-  width: clamp(190px, 26vh, 240px);
-  aspect-ratio: 1;
+  width: clamp(170px, 24vh, 230px);
+  height: clamp(170px, 24vh, 230px);
+  flex: none;
 }
 
 .logo {
