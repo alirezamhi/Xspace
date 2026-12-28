@@ -32,7 +32,6 @@ const STOPS = [
   { no: "05", title: "The whole room", text: "Cafe, co-work and workshop share one space." },
 ];
 
-const NAVY = 0x0a3f5c;
 const NAVY_DARK = 0x06293d;
 const ICE = 0xbce6fb;
 
@@ -48,17 +47,55 @@ type AddFn = (
   rz?: number
 ) => THREE.Mesh;
 
+function checkerTexture() {
+  const size = 128;
+  const c = document.createElement("canvas");
+  c.width = c.height = size * 2;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#f7f3e9";
+  g.fillRect(0, 0, size * 2, size * 2);
+  g.fillStyle = "#1b2023";
+  g.fillRect(size, 0, size, size);
+  g.fillRect(0, size, size, size);
+  g.strokeStyle = "#7c8388";
+  g.lineWidth = 5;
+  for (const p of [0, size, size * 2]) {
+    g.beginPath();
+    g.moveTo(p, 0);
+    g.lineTo(p, size * 2);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(0, p);
+    g.lineTo(size * 2, p);
+    g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(16, 12); // one texture tile = 1 m → 0.5 m floor tiles
+  tex.anisotropy = 16;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function createMaterials() {
   return {
-    wall: new THREE.MeshStandardMaterial({ color: NAVY, roughness: 0.9 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x072330, roughness: 0.55, metalness: 0.1 }),
+    floor: new THREE.MeshStandardMaterial({ map: checkerTexture(), roughness: 0.3, metalness: 0.08 }),
+    iron: new THREE.MeshStandardMaterial({ color: 0x14181b, roughness: 0.5, metalness: 0.6 }),
+    glass: new THREE.MeshStandardMaterial({
+      color: 0xcfe9f7,
+      transparent: true,
+      opacity: 0.16,
+      roughness: 0.08,
+      metalness: 0.3,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    }),
     ceil: new THREE.MeshStandardMaterial({ color: 0x031019, roughness: 1 }),
     counter: new THREE.MeshStandardMaterial({ color: 0x0d4a6a, roughness: 0.55, metalness: 0.15 }),
     top: new THREE.MeshStandardMaterial({ color: 0xcfe6f2, roughness: 0.35, metalness: 0.1 }),
     wood: new THREE.MeshStandardMaterial({ color: 0x9a6a48, roughness: 0.65 }),
     metal: new THREE.MeshStandardMaterial({ color: 0x9fb9c6, roughness: 0.3, metalness: 0.8 }),
     dark: new THREE.MeshStandardMaterial({ color: NAVY_DARK, roughness: 0.8 }),
-    glass: new THREE.MeshBasicMaterial({ color: 0xdff4ff }),
     bulb: new THREE.MeshBasicMaterial({ color: 0xffe3b8 }),
     ice: new THREE.MeshStandardMaterial({ color: ICE, emissive: ICE, emissiveIntensity: 0.9, roughness: 0.35 }),
     leaf: new THREE.MeshStandardMaterial({ color: 0x2e7f6b, roughness: 0.8 }),
@@ -349,21 +386,32 @@ function buildCafe() {
   floor.receiveShadow = true;
   group.add(floor);
 
-  tile(16, 4.6, 0.2, mat.wall, 0, 0, -6.1, false); // back wall
-  tile(0.2, 4.6, 12, mat.wall, -8.1, 0, 0, false); // left wall
-  tile(0.2, 4.6, 12, mat.wall, 8.1, 0, 0, false); // right wall
+  // perimeter: black iron frame with large glass panes (curtain wall on all four sides)
+  const H = 4.6;
+  const curtain = (len: number, x: number, z: number, ry: number) => {
+    const w = new THREE.Group();
+    w.position.set(x, 0, z);
+    w.rotation.y = ry;
+    const bays = Math.round(len / 2);
+    const bay = len / bays;
+    for (let i = 0; i <= bays; i++) {
+      add(w, new THREE.BoxGeometry(0.1, H, 0.1), mat.iron, -len / 2 + i * bay, H / 2, 0);
+    }
+    for (const y of [0.1, 2.45, H - 0.06]) {
+      add(w, new THREE.BoxGeometry(len, 0.09, 0.08), mat.iron, 0, y, 0);
+    }
+    for (let i = 0; i < bays; i++) {
+      const pane = new THREE.Mesh(new THREE.PlaneGeometry(bay - 0.1, H - 0.26), mat.glass);
+      pane.position.set(-len / 2 + (i + 0.5) * bay, H / 2 + 0.02, 0);
+      w.add(pane);
+    }
+    group.add(w);
+  };
+  curtain(16, 0, -6, 0);
+  curtain(12, -8, 0, Math.PI / 2);
+  curtain(12, 8, 0, Math.PI / 2);
+  curtain(16, 0, 6, 0);
   const ceiling = tile(16, 0.2, 12, mat.ceil, 0, 4.6, 0, false); // hidden in the dollhouse view
-
-  // windows on the right wall
-  for (const z of [-3.2, 0, 3.2]) {
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 3.1), mat.glass);
-    pane.rotation.y = -Math.PI / 2;
-    pane.position.set(7.97, 2.45, z);
-    group.add(pane);
-    tile(0.1, 3.3, 0.09, mat.dark, 7.95, 0.8, z - 1.02, false);
-    tile(0.1, 3.3, 0.09, mat.dark, 7.95, 0.8, z + 1.02, false);
-  }
-  tile(0.12, 0.12, 9, mat.dark, 7.95, 3.9, 0, false);
 
   // bar counter along the back wall
   tile(8, 1.1, 0.62, mat.counter, -2, 0, -3.9);
@@ -427,7 +475,7 @@ function buildCafe() {
   markLight.position.set(4.6, 2.6, -4.9);
   group.add(markLight);
 
-  // seating: 4 round tables, 2 chairs each
+  // seating: 4 round cafe tables with cast-iron pedestals, 2 chairs each
   const tables: [number, number][] = [
     [1.6, -1.6],
     [4.6, -1.6],
@@ -435,16 +483,32 @@ function buildCafe() {
     [5.6, 0.9],
   ];
   for (const [tx, tz] of tables) {
-    cyl(0.06, 0.06, 0.72, mat.metal, tx, 0, tz);
-    cyl(0.26, 0.26, 0.04, mat.dark, tx, 0, tz);
-    cyl(0.46, 0.46, 0.05, mat.wood, tx, 0.72, tz);
+    cyl(0.3, 0.32, 0.035, mat.iron, tx, 0, tz); // base plate
+    cyl(0.045, 0.055, 0.66, mat.iron, tx, 0.035, tz); // column
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.05, 16), mat.iron);
+    collar.position.set(tx, 0.7, tz);
+    collar.castShadow = true;
+    group.add(collar);
+    cyl(0.44, 0.44, 0.045, mat.wood, tx, 0.725, tz); // round top
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.442, 0.012, 8, 40), mat.iron);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.set(tx, 0.748, tz);
+    rim.castShadow = true;
+    group.add(rim);
+    cyl(0.07, 0.07, 0.008, mat.top, tx + 0.16, 0.77, tz + 0.08); // saucer
+    cyl(0.042, 0.034, 0.055, mat.top, tx + 0.16, 0.778, tz + 0.08); // cup
     for (const side of [-1, 1]) {
       const cx = tx + side * 0.78;
-      tile(0.42, 0.06, 0.42, mat.wood, cx, 0.44, tz);
-      tile(0.06, 0.44, 0.06, mat.metal, cx, 0, tz);
-      tile(0.06, 0.46, 0.42, mat.counter, cx + side * 0.2, 0.5, tz);
+      for (const lx of [-0.17, 0.17]) {
+        for (const lz of [-0.17, 0.17]) tile(0.035, 0.44, 0.035, mat.iron, cx + lx, 0, tz + lz);
+      }
+      tile(0.42, 0.05, 0.42, mat.wood, cx, 0.44, tz); // seat
+      const bxr = cx + side * 0.19;
+      tile(0.035, 0.47, 0.035, mat.iron, bxr, 0.44, tz - 0.17);
+      tile(0.035, 0.47, 0.035, mat.iron, bxr, 0.44, tz + 0.17);
+      tile(0.035, 0.13, 0.38, mat.wood, bxr, 0.78, tz); // top rail
+      tile(0.035, 0.07, 0.38, mat.wood, bxr, 0.63, tz); // lower slat
     }
-    cyl(0.05, 0.045, 0.1, mat.top, tx, 0.77, tz);
   }
 
   // one planter left by the bar's end
