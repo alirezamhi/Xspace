@@ -14,23 +14,22 @@ gsap.registerPlugin(ScrollTrigger);
 // live close → books & canvas → whole room. Room is 16 x 12 m (x -8..8, z -6..6),
 // 4.6 m high, open on the +z side.
 const KEYS: { pos: [number, number, number]; look: [number, number, number] }[] = [
-  { pos: [6.9, 1.72, 5.4], look: [2.6, 1.35, -1.6] },
-  { pos: [2.2, 1.6, 1.6], look: [-2.4, 1.35, -4.2] },
-  { pos: [-1.6, 1.5, -1.4], look: [-4.4, 1.4, -4.0] },
-  { pos: [1.0, 1.7, 2.8], look: [4.6, 0.9, -0.4] },
-  { pos: [-2.0, 1.68, 5.95], look: [-5.6, 1.02, 3.7] },
-  { pos: [-4.25, 1.62, 4.2], look: [-6.32, 0.95, 3.05] },
-  { pos: [3.0, 1.7, -0.8], look: [6.4, 1.2, -4.9] },
-  { pos: [7.2, 7.8, 14.6], look: [0.2, 0.8, -1.0] },
+  { pos: [6.9, 1.72, 5.4], look: [2.6, 1.35, -1.6] }, // walk in from the entrance
+  { pos: [2.2, 1.6, 1.6], look: [-2.4, 1.35, -4.2] }, // bar approach
+  { pos: [-1.6, 1.5, -1.4], look: [-4.4, 1.4, -4.0] }, // bar close
+  { pos: [1.0, 1.7, 2.8], look: [4.6, 0.9, -0.4] }, // reception + tables
+  { pos: [3.0, 1.7, -0.8], look: [6.4, 1.2, -4.9] }, // books & canvas
+  { pos: [-2.0, 1.68, 5.95], look: [-5.6, 1.02, 3.7] }, // live corner wide
+  { pos: [-4.25, 1.62, 4.2], look: [-6.32, 0.95, 3.05] }, // instruments close
+  { pos: [7.2, 7.8, 14.6], look: [0.2, 0.8, -1.0] }, // whole room
 ];
 
 const STOPS = [
-  { no: "01", title: "The reception", text: "A welcome desk, the wall mark, and the first smell of coffee." },
-  { no: "02", title: "The bar", text: "Espresso machine, shelves of cups and four stools under the lamps." },
-  { no: "03", title: "The tables", text: "Round tables by the windows, made for long conversations." },
+  { no: "01", title: "The bar", text: "Espresso machine, shelves of cups and four stools under the lamps." },
+  { no: "02", title: "The tables", text: "The reception desk and round tables by the windows, made for long conversations." },
+  { no: "03", title: "Books & canvas", text: "A shelf of books beside an easel — read a page, start a painting." },
   { no: "04", title: "The live corner", text: "The house band's spot: an organ, an acoustic guitar, a mic and an amp." },
-  { no: "05", title: "Books & canvas", text: "A shelf of books beside an easel — read a page, start a painting." },
-  { no: "06", title: "The whole room", text: "Cafe, co-work and workshop share one space." },
+  { no: "05", title: "The whole room", text: "Cafe, co-work and workshop share one space." },
 ];
 
 const NAVY = 0x0a3f5c;
@@ -653,7 +652,7 @@ export default function SceneCafe() {
         onUpdate: (self) => {
           const p = self.progress;
           progress = p;
-          const next = p < 0.21 ? 0 : p < 0.36 ? 1 : p < 0.5 ? 2 : p < 0.785 ? 3 : p < 0.93 ? 4 : 5;
+          const next = p < 0.357 ? 0 : p < 0.5 ? 1 : p < 0.643 ? 2 : p < 0.929 ? 3 : 4;
           if (stopRef.current !== next) {
             stopRef.current = next;
             setStop(next);
